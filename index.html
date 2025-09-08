@@ -1,0 +1,1175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>Yosemite Trip</title>
+  <meta name="description" content="A modern, responsive one‑page site for our Yosemite trip, with Native history, lodging, map, and itinerary." />
+  <meta name="theme-color" content="#FD6800" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #FD6800;
+      --secondary: #EDC14F;
+      --accent: #8dc0bc;
+      --bg-primary: #08161a;
+      --bg-secondary: #0b2226;
+      --bg-tertiary: #0e1f24;
+      --text-primary: #fefefe;
+      --text-secondary: #8dc0bc;
+      --card-bg: rgba(0,0,0,.4);
+      --card-border: rgba(255,255,255,.1);
+      --shadow-sm: 0 4px 6px -1px rgba(0,0,0,.1);
+      --shadow-md: 0 10px 15px -3px rgba(0,0,0,.2);
+      --shadow-lg: 0 20px 25px -5px rgba(0,0,0,.3);
+      --shadow-xl: 0 25px 50px -12px rgba(0,0,0,.4);
+    }
+    
+    * { box-sizing: border-box; }
+    
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+      color: var(--text-primary);
+      background: var(--bg-primary);
+      font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    
+    a { 
+      color: inherit; 
+      text-decoration: none; 
+      -webkit-tap-highlight-color: transparent;
+    }
+    
+    /* iPhone-specific optimizations */
+    * {
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+    }
+    
+    /* Smooth scrolling for iOS */
+    html {
+      -webkit-overflow-scrolling: touch;
+    }
+    
+    /* Prevent text selection on UI elements */
+    .card, .cta, .chip-time, .step {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+    
+    .container {
+      width: min(1200px, 92vw);
+      margin-inline: auto;
+      padding-inline: 1rem;
+      text-align: center;
+    }
+    
+    .hero {
+      position: relative;
+      overflow: hidden;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+      background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 50%, var(--bg-primary) 100%);
+      padding: 2rem 0;
+    }
+    
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, rgba(253,104,0,.1) 0%, transparent 70%);
+      z-index: 1;
+    }
+    
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,.6), rgba(0,0,0,.2));
+      z-index: 1;
+    }
+    
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      filter: contrast(1.1) saturate(1.1) brightness(.9);
+      transition: transform 0.3s ease;
+    }
+    
+    .hero:hover .hero-bg {
+      transform: scale(1.02);
+    }
+    
+    .hero .container {
+      position: relative;
+      z-index: 2;
+      text-shadow: 0 4px 12px rgba(0,0,0,.7);
+      text-align: center;
+      max-width: 800px;
+    }
+    
+    h1 {
+      font-size: clamp(2.5rem, 7vw, 4.5rem);
+      margin: 0 0 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #FFD700;
+      line-height: 1.1;
+    }
+    
+    .sub {
+      font-size: clamp(1.1rem, 3vw, 1.4rem);
+      margin-bottom: 2rem;
+      opacity: 0.9;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+    
+    .hero p {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      margin-bottom: 2.5rem;
+      opacity: 0.85;
+      line-height: 1.5;
+    }
+    
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #1a1300;
+      border: none;
+      padding: 1rem 1.5rem;
+      border-radius: 16px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      text-decoration: none;
+      box-shadow: var(--shadow-lg);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .cta::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,.2), transparent);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    .cta:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-xl);
+    }
+    
+    .cta:hover::before {
+      opacity: 1;
+    }
+    
+    .cta.secondary {
+      background: transparent;
+      color: var(--text-primary);
+      border: 2px solid rgba(255,255,255,.3);
+      backdrop-filter: blur(10px);
+    }
+    
+    .cta.secondary:hover {
+      background: rgba(255,255,255,.1);
+      border-color: rgba(255,255,255,.5);
+    }
+    
+    section {
+      padding: clamp(2.5rem, 6vw, 4rem) 0;
+      position: relative;
+    }
+    
+    section::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 200px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.2), transparent);
+    }
+    
+    h2 {
+      font-size: clamp(2.2rem, 5.5vw, 3.2rem);
+      margin: 0 0 2rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      text-align: center;
+      position: relative;
+    }
+    
+    h2::after {
+      content: "";
+      position: absolute;
+      bottom: -0.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      border-radius: 2px;
+    }
+    
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 2rem;
+      color: var(--text-primary);
+      backdrop-filter: blur(20px);
+      box-shadow: var(--shadow-lg);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+    
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.2), transparent);
+    }
+    
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-xl);
+      border-color: rgba(255,255,255,.2);
+    }
+    
+    h3 {
+      font-size: 1.5rem;
+      margin: 0 0 1rem;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    
+    iframe {
+      max-width: 100%;
+      border-radius: 16px;
+      box-shadow: var(--shadow-md);
+      margin: 0 auto;
+      display: block;
+    }
+    
+    /* Responsive improvements */
+    @media (max-width: 768px) {
+      .hero .container {
+        padding-inline: 1.5rem;
+      }
+      
+      .card {
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+      }
+      
+      .grid.itin-days {
+        gap: 2rem;
+        margin-top: 2rem;
+      }
+      
+      .route {
+        gap: 0.8rem;
+      }
+      
+      .step {
+        gap: 0.8rem;
+      }
+      
+      .step .dot {
+        flex: 0 0 14px;
+        height: 14px;
+      }
+      
+      /* Weather cards responsive */
+      .weather-daily-cards {
+        grid-template-columns: repeat(7, 90px) !important;
+        gap: 0.6rem !important;
+        padding: 0 0.5rem !important;
+        margin-top: 2rem !important;
+        width: fit-content !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        justify-content: center !important;
+        justify-items: center !important;
+      }
+    }
+    
+    @media (max-width: 600px) {
+      .weather-daily-cards {
+        grid-template-columns: repeat(7, 80px) !important;
+        gap: 0.5rem !important;
+        padding: 0 0.3rem !important;
+        width: fit-content !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        justify-content: center !important;
+        justify-items: center !important;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .hero {
+        min-height: 100vh;
+        min-height: -webkit-fill-available;
+        padding: 1rem 0;
+        padding-top: max(1rem, env(safe-area-inset-top));
+        padding-bottom: max(1rem, env(safe-area-inset-bottom));
+      }
+      
+      .hero h1 {
+        font-size: 2.2rem;
+        line-height: 1.2;
+      }
+      
+      .hero .sub {
+        font-size: 0.95rem;
+        line-height: 1.4;
+      }
+      
+      .hero .container {
+        padding-inline: 1rem;
+      }
+      
+      .container {
+        padding-inline: 0.75rem;
+      }
+      
+      .section {
+        padding: 2rem 0;
+      }
+      
+      .card {
+        padding: 1rem;
+        border-radius: 20px;
+        margin-bottom: 1rem;
+      }
+      
+      .grid.itin-days {
+        gap: 1.5rem;
+      }
+      
+      .weather-daily-cards {
+        grid-template-columns: repeat(5, 70px) !important;
+        gap: 0.3rem !important;
+        padding: 0 0.5rem !important;
+        width: fit-content !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        justify-content: center !important;
+        justify-items: center !important;
+      }
+      
+      /* Touch-friendly buttons */
+      .cta {
+        min-height: 44px;
+        padding: 0.8rem 1.5rem;
+        font-size: 1rem;
+        -webkit-tap-highlight-color: transparent;
+      }
+      
+      .chip-time {
+        min-height: 44px;
+        padding: 0.4rem 0.8rem;
+        font-size: 0.85rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-tap-highlight-color: transparent;
+      }
+      
+      /* Prevent zoom on input focus */
+      input, select, textarea {
+        font-size: 16px;
+      }
+      
+      /* Better touch targets */
+      a, button {
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+    }
+    
+    /* iPhone landscape optimization */
+    @media (max-width: 896px) and (orientation: landscape) {
+      .hero {
+        min-height: 100vh;
+        min-height: -webkit-fill-available;
+      }
+      
+      .weather-daily-cards {
+        grid-template-columns: repeat(7, 60px) !important;
+        gap: 0.2rem !important;
+      }
+      
+      .grid.itin-days {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+    }
+    
+    footer {
+      padding: 3rem 0;
+      color: var(--text-secondary);
+      border-top: 1px solid rgba(255,255,255,.1);
+      background: linear-gradient(180deg, transparent, rgba(0,0,0,.2));
+    }
+    
+    /* Accordion styles */
+    details {
+      margin-bottom: 1rem;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    
+    details summary {
+      list-style: none;
+      padding: 1rem 1.5rem;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    
+    details summary:hover {
+      background: rgba(255,255,255,.08);
+      border-color: rgba(255,255,255,.2);
+    }
+    
+    details summary::-webkit-details-marker { display: none; }
+    
+    details summary::after {
+      content: '▼';
+      float: right;
+      opacity: 0.7;
+      transition: transform 0.3s ease;
+      font-size: 0.8rem;
+    }
+    
+    details[open] summary::after {
+      transform: rotate(180deg);
+    }
+    
+    details[open] summary {
+      border-radius: 12px 12px 0 0;
+      border-bottom: none;
+    }
+    
+    details > div {
+      padding: 1.5rem;
+      background: rgba(0,0,0,.2);
+      border: 1px solid rgba(255,255,255,.1);
+      border-top: none;
+      border-radius: 0 0 12px 12px;
+    }
+    
+    .muted {
+      color: var(--text-secondary);
+      opacity: 0.8;
+    }
+    
+    /* Modern itinerary styles */
+    .grid.itin-days {
+      display: grid;
+      gap: 2rem;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: start;
+      margin-top: 2rem;
+      justify-items: center;
+    }
+    
+    @media (min-width: 768px) {
+      .grid.itin-days {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2.5rem;
+      }
+    }
+    
+    @media (min-width: 1024px) {
+      .grid.itin-days {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 2rem;
+      }
+    }
+    
+    @media (min-width: 1200px) {
+      .grid.itin-days {
+        gap: 2.5rem;
+      }
+    }
+    
+    .route {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      position: relative;
+    }
+    
+    .route::before {
+      content: "";
+      position: absolute;
+      left: 20px;
+      top: 20px;
+      bottom: 20px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--primary), var(--secondary));
+      opacity: 0.3;
+    }
+    
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      position: relative;
+      padding: 0.5rem 0;
+    }
+    
+    .step .dot {
+      flex: 0 0 16px;
+      height: 16px;
+      margin-top: 0.25rem;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--secondary), var(--primary));
+      box-shadow: 0 0 0 4px rgba(253,104,0,.2), 0 4px 12px rgba(253,104,0,.3);
+      position: relative;
+      z-index: 1;
+    }
+    
+    .step .content {
+      flex: 1;
+    }
+    
+    .step .content h4 {
+      margin: 0 0 0.5rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    
+    .meta {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.5rem;
+    }
+    
+    .leg {
+      margin-left: 2rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .chip-time {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 0.8rem;
+      border-radius: 20px;
+      background: rgba(0,0,0,.3);
+      border: 1px solid rgba(255,255,255,.2);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      text-decoration: none;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+    }
+    
+    .chip-time:hover {
+      background: rgba(255,255,255,.1);
+      border-color: var(--primary);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .chip-time svg {
+      width: 16px;
+      height: 16px;
+    }
+    
+    /* Smooth scrolling */
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, var(--primary), var(--secondary));
+      border-radius: 4px;
+    }
+    
+    ::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(180deg, var(--secondary), var(--primary));
+    }
+</style>
+</head>
+<body>
+  <main id="top">
+    <section id="intro" class="hero">
+      <img class="hero-bg" alt="Half Dome with Eastern Yosemite Valley" src="https://upload.wikimedia.org/wikipedia/commons/e/ea/Half_Dome_with_Eastern_Yosemite_Valley_%2850MP%29.jpg" referrerpolicy="no-referrer" />
+      <div class="container">
+        <h1>Amanda's Birthday in Yosemite</h1>
+        <p class="sub">Trip dates: <b>September 10–16</b> · Birthday: <b>September 17</b></p>
+        <p>Together with Micah, Victoria, Tim, Matt, Rachel, Josselyn, Finn and Amanda</p>
+      </div>
+    </section>
+
+    <!-- Native History -->
+    <section id="native" class="section">
+      <div class="container">
+        <h2>Native History</h2>
+        <p class="muted">Acknowledging the original caretakers of Ahwahnee (Yosemite Valley).</p>
+        <div class="card" style="margin-bottom:1rem">
+          <h3>Traditions</h3>
+          <details>
+            <summary>Overview</summary>
+            <ul>
+              <li>Yosemite Valley is the homeland of the <b>Ahwahnechee</b>, who called it <b>Ahwahnee</b> (often translated "gaping mouth/valley").</li>
+              <li>Closely related groups: <b>Southern Sierra Miwok</b> and <b>Mono Lake Paiute</b>.</li>
+              <li>The name "Yosemite" likely derives from the Miwok <i>yohhe'meti</i> ("they are killers"), a conflict‑era exonym for the Ahwahnechee.</li>
+            </ul>
+          </details>
+          <details>
+            <summary>Daily Life & Culture</summary>
+            <ul>
+              <li><b>Villages:</b> umachas (conical bark/grass lodges).</li>
+              <li><b>Food:</b> acorns (staple), deer, fish from the Merced River.</li>
+              <li><b>Trade:</b> with Paiute across the Sierra (obsidian ↔ acorns, baskets).</li>
+              <li><b>Fire management:</b> cultural burning to sustain meadows & foods.</li>
+              <li><b>Spiritual ties:</b> landmarks like El Capitan & Half Dome are sacred.</li>
+            </ul>
+          </details>
+        </div>
+        <div class="card">
+          <h3>Sacred Places & Legends</h3>
+          <details>
+            <summary>Half Dome — <i>Tis‑sa‑ack</i></summary>
+            <p>Tis‑sa‑ack wept after quarreling with her husband Nau'ya, creating the waterfalls. They became stone: Tis‑sa‑ack as Half Dome.</p>
+          </details>
+          <details>
+            <summary>El Capitan — <i>Tutokanula</i></summary>
+            <p>Two heroic twins overcame a giant grizzly; they remain as stone guardians: El Capitan.</p>
+          </details>
+          <details>
+            <summary>Yosemite Falls — <i>Poloti</i></summary>
+            <p>Poloti, a witch spirit, lured people with song near the falls; children were warned to keep distance.</p>
+          </details>
+          <details>
+            <summary>Creation of the Valley</summary>
+            <p>Legend tells of a deep lake drained when a great hawk (Ah‑wah‑nee) drank the water, revealing the valley.</p>
+          </details>
+          <p class="sources muted" style="margin-top:.6rem">Sources: <a href="https://www.southernsierramiwuknation.org/" target="_blank" rel="noreferrer">Southern Sierra Miwuk Nation</a> · <a href="https://www.capradio.org/articles/2018/08/22/yosemite-is-more-than-outdoor-adventure-for-native-americans-its-sacred/" target="_blank" rel="noreferrer">CapRadio feature</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Weather Information -->
+    <section id="weather" class="section">
+      <div class="container">
+        <h2>Weather Forecast</h2>
+        <p class="muted">7-day weather forecast for Yosemite Valley (current forecast).</p>
+        
+        <div class="card">
+          <h3>🌤️ Live Weather Forecast</h3>
+          <div id="weather-container" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin:1.5rem 0">
+            <div style="text-align:center;padding:2rem;background:rgba(255,255,255,.05);border-radius:12px;border:1px solid rgba(255,255,255,.1)">
+              <div style="font-size:1.5rem;margin-bottom:1rem">⏳</div>
+              <p style="margin:0;font-size:0.9rem;opacity:0.8">Loading weather data...</p>
+            </div>
+          </div>
+          <p style="margin:1rem 0 0;font-size:0.9rem;opacity:0.8;text-align:center">Real-time weather data for Yosemite Valley</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="map" class="section">
+      <div class="container">
+        <h2>Map</h2>
+        <p class="muted">Trip overview on Google My Maps.</p>
+        <div class="card" style="padding:0;overflow:hidden">
+          <iframe 
+            title="Yosemite Trip Map" 
+            src="https://www.google.com/maps/d/u/0/embed?mid=1_8Mh_wxvqSgZuBGP4sd-jmFS8oznpS4&ehbc=2E312F&t=k&z=12&ll=37.743,-119.585" 
+            width="100%" 
+            height="480" 
+            style="border:0;border-radius:12px;filter:contrast(1.1) saturate(1.1) hue-rotate(5deg);box-shadow:0 8px 32px rgba(0,0,0,.3)" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade" 
+            allowfullscreen>
+          </iframe>
+          <div style="padding:1.2rem">
+            <p class="muted" style="margin:0">If the map doesn't load, <a href="https://www.google.com/maps/d/viewer?mid=1_8Mh_wxvqSgZuBGP4sd-jmFS8oznpS4&ll=37.743%2C-119.585&z=10" target="_blank" rel="noreferrer">open it in a new tab</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Itinerary -->
+    <section id="itinerary" class="section">
+      <div class="container">
+        <h2>Itinerary</h2>
+
+        <div class="grid itin-days">
+          <!-- Friday -->
+          <div class="card">
+            <h3>Friday — Yosemite Valley highlights</h3>
+            <div class="route">
+              <div class="leg"><a class="chip-time" href="https://www.google.com/maps/dir/?api=1&destination=Tunnel+View,Yosemite+National+Park" target="_blank" rel="noreferrer">🚗 20 min from Airbnb</a></div>
+              <div class="step"><div class="dot"></div><div class="content"><h4>Tunnel View</h4><p class="meta">Iconic panorama</p></div></div>
+              <div class="leg"><a class="chip-time" href="https://www.google.com/maps/dir/?api=1&destination=El+Capitan+Meadow,Yosemite+National+Park" target="_blank" rel="noreferrer">🚗 7 min</a></div>
+              <div class="step"><div class="dot"></div><div class="content"><h4>El Capitan Meadow</h4></div></div>
+              <div class="leg"><a class="chip-time" href="https://www.google.com/maps/dir/?api=1&destination=Cook%27s+Meadow,Yosemite+National+Park" target="_blank" rel="noreferrer">🚗 15 min</a></div>
+              <div class="step"><div class="dot"></div><div class="content"><h4>Cook's Meadow</h4><p class="meta">1.6 mi loop</p></div></div>
+              <div class="leg"><a class="chip-time" href="https://www.google.com/maps/dir/?api=1&destination=Lower+Yosemite+Fall,Yosemite+National+Park" target="_blank" rel="noreferrer">🚗 1 min</a></div>
+              <div class="step"><div class="dot"></div><div class="content"><h4>Lower Yosemite Fall</h4><p class="meta">1.6 mi RT</p></div></div>
+              <div class="leg"><a class="chip-time" href="https://www.google.com/maps/dir/?api=1&destination=Sentinel+Beach,Yosemite+National+Park" target="_blank" rel="noreferrer">🚗 12 min</a></div>
+              <div class="step"><div class="dot"></div><div class="content"><h4>Sentinel Beach</h4></div></div>
+              <div class="leg"><a class="chip-time" href="https://www.airbnb.de/rooms/13753864?guests=1&adults=1&s=67&unique_share_id=69b6d7ab-39e6-4997-8bb6-e715bf70aee6" target="_blank" rel="noreferrer">🏠 25 min back to Airbnb</a></div>
+              <div class="step"><div class="dot"></div><div class="content"><h4>🏠 Airbnb Lodging</h4><p class="meta"><a href="https://www.airbnb.de/rooms/13753864?guests=1&adults=1&s=67&unique_share_id=69b6d7ab-39e6-4997-8bb6-e715bf70aee6" target="_blank" rel="noreferrer" style="color: var(--primary); text-decoration: none;">View on Airbnb</a></p></div></div>
+              <div class="leg"><a class="chip-time" href="https://www.google.com/maps/dir/?api=1&destination=Glacier+Point,Yosemite+National+Park" target="_blank" rel="noreferrer">🚗 35 min / direction</a></div>
+              <div class="step"><div class="dot"></div><div class="content"><h4>Glacier Point</h4><p class="meta">Sunset option · seasonal road</p></div></div>
+            </div>
+          </div>
+
+          <!-- Saturday -->
+          <div class="card">
+            <h3>Saturday — Mist Trail + Glacier Point Road</h3>
+            <div class="route">
+              <div class="leg"><a class="chip-time" href="https://www.google.com/maps/dir/?api=1&destination=Mist+Trail+Trailhead,Yosemite+National+Park" target="_blank" rel="noreferrer">🚗 25 min from Airbnb</a></div>
+              <div class="step"><div class="dot"></div><div class="content"><h4>Mist Trail</h4><p class="meta">Vernal (1.6 mi RT) → Top Vernal (3 mi) → Nevada Fall (5.4 mi)</p></div></div>
+              <div class="leg"><a class="chip-time" href="https://www.google.com/maps/dir/?api=1&destination=Cathedral+Beach+Picnic+Area,Yosemite+National+Park" target="_blank" rel="noreferrer">🚗 15 min</a></div>
+              <div class="step"><div class="dot"></div><div class="content"><h4>Cathedral Beach Picnic Area</h4></div></div>
+              <div class="leg"><a class="chip-time" href="https://www.google.com/maps/dir/?api=1&destination=Washburn+Point,Yosemite+National+Park" target="_blank" rel="noreferrer">🚗 60 min</a></div>
+              <div class="step"><div class="dot"></div><div class="content"><h4>Washburn Point</h4></div></div>
+              <div class="leg"><a class="chip-time" href="https://www.google.com/maps/dir/?api=1&destination=Glacier+Point,Yosemite+National+Park" target="_blank" rel="noreferrer">🚗 2 min</a></div>
+              <div class="step"><div class="dot"></div><div class="content"><h4>Glacier Point</h4></div></div>
+              <div class="leg"><a class="chip-time" href="https://www.google.com/maps/dir/?api=1&destination=Taft+Point,Yosemite+National+Park" target="_blank" rel="noreferrer">🚗 8 min</a></div>
+              <div class="step"><div class="dot"></div><div class="content"><h4>Taft Point</h4></div></div>
+              <div class="step"><div class="dot"></div><div class="content"><h4>Sentinel Dome</h4></div></div>
+              <div class="leg"><a class="chip-time" href="https://www.airbnb.de/rooms/13753864?guests=1&adults=1&s=67&unique_share_id=69b6d7ab-39e6-4997-8bb6-e715bf70aee6" target="_blank" rel="noreferrer">🏠 35 min back to Airbnb</a></div>
+            </div>
+          </div>
+
+          <!-- Sunday -->
+          <div class="card">
+            <h3>Sunday — Mariposa Grove + Departure</h3>
+            <div class="route">
+              <div class="step"><div class="dot"></div><div class="content"><h4>Check out Airbnb</h4><p class="meta"><a href="https://www.airbnb.de/rooms/13753864?guests=1&adults=1&s=67&unique_share_id=69b6d7ab-39e6-4997-8bb6-e715bf70aee6" target="_blank" rel="noreferrer" style="color: var(--primary); text-decoration: none;">View on Airbnb</a></p></div></div>
+              <div class="leg"><a class="chip-time" href="https://www.google.com/maps/dir/?api=1&destination=Mariposa+Grove+Welcome+Plaza,Yosemite+National+Park" target="_blank" rel="noreferrer">🚗 45 min from Airbnb</a></div>
+              <div class="step"><div class="dot"></div><div class="content"><h4>Mariposa Grove Welcome Plaza</h4><p class="meta">📍 37.6860, -119.6270</p></div></div>
+              <div class="leg"><a class="chip-time" href="https://www.google.com/maps/dir/?api=1&destination=Grizzly+Giant+Loop+Trail,Yosemite+National+Park" target="_blank" rel="noreferrer">🚶‍♂️ Shuttle or walk</a></div>
+              <div class="step"><div class="dot"></div><div class="content"><h4>Grizzly Giant Loop Trail</h4><p class="meta">2-mile loop · Giant Sequoias</p></div></div>
+              <div class="leg"><a class="chip-time" href="https://www.google.com/maps/dir/?api=1&destination=Oakhurst,CA" target="_blank" rel="noreferrer">🚗 30 min</a></div>
+              <div class="step"><div class="dot"></div><div class="content"><h4>Oakhurst — Lunch / Coffee Stop</h4><p class="meta">📍 37.3686, -119.6507</p></div></div>
+              <div class="leg"><a class="chip-time" href="https://www.google.com/maps/dir/?api=1&destination=San+Francisco,CA" target="_blank" rel="noreferrer">🚗 3h 15min</a></div>
+              <div class="step"><div class="dot"></div><div class="content"><h4>Drive back to San Francisco</h4></div></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="container" style="margin:2rem auto 3rem;display:flex;align-items:center;gap:2rem;justify-content:center;flex-wrap:wrap;text-align:center;">
+    <img src="https://firebasestorage.googleapis.com/v0/b/buckitlist-ec525.firebasestorage.app/o/Finn.jpg?alt=media&token=9ebfb610-8f23-4a41-aac6-328aafd40c40" alt="Finn" style="width:90px;height:90px;border-radius:50%;object-fit:cover;border:4px solid var(--primary);box-shadow:var(--shadow-lg);flex-shrink:0;">
+    <div style="background:var(--card-bg);padding:1.5rem 2rem;border-radius:24px;max-width:320px;position:relative;border:1px solid var(--card-border);backdrop-filter:blur(20px);box-shadow:var(--shadow-md);text-align:center;">
+      <p style="margin:0;font-weight:600;font-size:1.2rem;color:var(--text-primary);line-height:1.4">I'm excited for the trip! 🎉</p>
+      <span style="position:absolute;left:-10px;top:28px;width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-right:10px solid var(--card-bg);"></span>
+    </div>
+  </div>
+</main>
+  <footer>
+    <div class="container">© <span id="y"></span> Yosemite Trip · Built for friends & family</div>
+  </footer>
+  <script>
+    document.getElementById('y').textContent=new Date().getFullYear();
+    
+    // Weather API integration
+    async function fetchWeather() {
+      try {
+        // Using OpenWeatherMap API (free tier)
+        const API_KEY = 'demo'; // You'll need to get a free API key from openweathermap.org
+        const YOSEMITE_LAT = 37.8651;
+        const YOSEMITE_LON = -119.5383;
+        
+        // For demo purposes, we'll use a free weather API that doesn't require a key
+        const response = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${YOSEMITE_LAT}&longitude=${YOSEMITE_LON}&daily=temperature_2m_max,temperature_2m_min,weathercode,precipitation_sum&hourly=temperature_2m,precipitation,weathercode&timezone=America%2FLos_Angeles&forecast_days=7`);
+        const data = await response.json();
+        
+        if (data.daily && data.hourly) {
+          displayWeather(data.daily, data.hourly);
+        } else {
+          showWeatherError();
+        }
+      } catch (error) {
+        console.error('Weather fetch error:', error);
+        showWeatherError();
+      }
+    }
+    
+    function displayWeather(dailyData, hourlyData) {
+      const container = document.getElementById('weather-container');
+      const dates = dailyData.time;
+      const maxTemps = dailyData.temperature_2m_max;
+      const minTemps = dailyData.temperature_2m_min;
+      const weatherCodes = dailyData.weathercode;
+      const precipitation = dailyData.precipitation_sum || [];
+      
+      container.innerHTML = '';
+      
+      // Filter out past dates and limit to 7 days
+      const today = new Date();
+      const todayStr = today.toISOString().split('T')[0];
+      const filteredData = {
+        dates: [],
+        maxTemps: [],
+        minTemps: [],
+        weatherCodes: [],
+        precipitation: []
+      };
+      
+      for (let i = 0; i < dates.length; i++) {
+        const dateStr = dates[i];
+        const dateObj = new Date(dateStr);
+        const daysDiff = Math.ceil((dateObj - today) / (1000 * 60 * 60 * 24));
+        
+        // Only include today and future dates, max 7 days
+        if (daysDiff >= 0 && daysDiff < 7) {
+          filteredData.dates.push(dateStr);
+          filteredData.maxTemps.push(maxTemps[i]);
+          filteredData.minTemps.push(minTemps[i]);
+          filteredData.weatherCodes.push(weatherCodes[i]);
+          filteredData.precipitation.push(precipitation[i]);
+        }
+      }
+      
+      // Use filtered data
+      const filteredDates = filteredData.dates;
+      const filteredMaxTemps = filteredData.maxTemps;
+      const filteredMinTemps = filteredData.minTemps;
+      const filteredWeatherCodes = filteredData.weatherCodes;
+      const filteredPrecipitation = filteredData.precipitation;
+      
+      // Find which day to highlight (current day or first available day)
+      let highlightIndex = filteredDates.findIndex(date => date === todayStr);
+      if (highlightIndex === -1) highlightIndex = 0;
+      
+      // Create detailed card for highlighted day
+      const highlightedDate = new Date(filteredDates[highlightIndex]);
+      const highlightedDayName = highlightedDate.toLocaleDateString('en-US', { 
+        weekday: 'long', 
+        month: 'long', 
+        day: 'numeric' 
+      });
+      const highlightedWeatherEmoji = getWeatherEmoji(filteredWeatherCodes[highlightIndex]);
+        const highlightedMaxTemp = Math.round(filteredMaxTemps[highlightIndex] * 9/5 + 32);
+        const highlightedMinTemp = Math.round(filteredMinTemps[highlightIndex] * 9/5 + 32);
+      const highlightedDescription = getWeatherDescription(filteredWeatherCodes[highlightIndex]);
+      const highlightedPrecip = filteredPrecipitation[highlightIndex] || 0;
+      
+      // Get hourly data for the highlighted day
+      const hourlyTemps = getHourlyDataForDay(hourlyData, highlightedDate);
+      const hourlyPrecip = getHourlyPrecipitationForDay(hourlyData, highlightedDate);
+      
+      // Detailed card for highlighted day
+      const detailedCard = document.createElement('div');
+      detailedCard.style.cssText = 'grid-column:1/-1;padding:2rem;background:linear-gradient(135deg,rgba(253,104,0,.1),rgba(237,193,79,.1));border-radius:16px;border:2px solid rgba(253,104,0,.3);margin-bottom:1.5rem';
+      detailedCard.innerHTML = `
+        <div style="text-align:center;margin-bottom:2rem">
+          <div style="font-size:1.8rem;margin-bottom:0.5rem;font-weight:700;color:var(--secondary)">${highlightedDayName}</div>
+          <div style="font-size:3rem;margin-bottom:1rem">${highlightedWeatherEmoji}</div>
+          <div style="font-size:2.5rem;margin-bottom:0.5rem;font-weight:700">${highlightedMaxTemp}°F / ${Math.round((highlightedMaxTemp - 32) * 5/9)}°C</div>
+          <div style="font-size:1.2rem;margin-bottom:1rem;opacity:0.8">Low: ${highlightedMinTemp}°F / ${Math.round((highlightedMinTemp - 32) * 5/9)}°C</div>
+          <div style="font-size:1.1rem;margin-bottom:1rem;font-weight:600">${highlightedDescription}</div>
+          ${highlightedPrecip > 0 ? `<div style="font-size:1rem;color:#60a5fa;margin-bottom:1rem">💧 ${highlightedPrecip.toFixed(1)}mm precipitation expected</div>` : ''}
+        </div>
+        
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2rem">
+          <div style="background:rgba(0,0,0,.15);border-radius:12px;padding:1rem;border:1px solid rgba(255,255,255,.1)">
+            <h4 style="margin:0 0 0.8rem;color:var(--secondary);text-align:center;font-size:0.9rem;font-weight:600">24-Hour Temperature</h4>
+            <div style="height:90px;background:rgba(0,0,0,.3);border-radius:8px;padding:0.6rem;position:relative;border:1px solid rgba(255,255,255,.05)">
+              ${createTemperatureGraph(hourlyTemps)}
+            </div>
+          </div>
+          <div style="background:rgba(0,0,0,.15);border-radius:12px;padding:1rem;border:1px solid rgba(255,255,255,.1)">
+            <h4 style="margin:0 0 0.8rem;color:var(--secondary);text-align:center;font-size:0.9rem;font-weight:600">Precipitation Forecast</h4>
+            <div style="height:90px;background:rgba(0,0,0,.3);border-radius:8px;padding:0.6rem;position:relative;border:1px solid rgba(255,255,255,.05)">
+              ${createPrecipitationGraph(hourlyPrecip)}
+            </div>
+          </div>
+        </div>
+      `;
+      container.appendChild(detailedCard);
+      
+      // Create small cards for all 7 days
+      const smallCardsContainer = document.createElement('div');
+      smallCardsContainer.className = 'weather-daily-cards';
+      const numDays = filteredDates.length;
+      smallCardsContainer.style.cssText = `display:grid;grid-template-columns:repeat(${numDays},100px);gap:0.8rem;margin-top:2.5rem;width:fit-content;padding:0 1rem;margin-left:auto;margin-right:auto;justify-content:center;justify-items:center`;
+      
+      filteredDates.forEach((date, index) => {
+        const dateObj = new Date(date);
+        const dayName = dateObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+        const weatherEmoji = getWeatherEmoji(filteredWeatherCodes[index]);
+        const maxTemp = Math.round(filteredMaxTemps[index] * 9/5 + 32);
+        const minTemp = Math.round(filteredMinTemps[index] * 9/5 + 32);
+        const description = getWeatherDescription(filteredWeatherCodes[index]);
+        const precip = filteredPrecipitation[index] || 0;
+        const isHighlighted = index === highlightIndex;
+        
+        const dayCard = document.createElement('div');
+        dayCard.style.cssText = `text-align:center;padding:1rem 0.6rem;background:${isHighlighted ? 'rgba(253,104,0,.12)' : 'rgba(255,255,255,.08)'};border-radius:16px;border:1px solid ${isHighlighted ? 'rgba(253,104,0,.25)' : 'rgba(255,255,255,.15)'};min-width:100px;overflow:hidden;box-shadow:${isHighlighted ? '0 4px 12px rgba(253,104,0,.15)' : '0 2px 6px rgba(0,0,0,.1)'};transition:all 0.3s ease;height:fit-content;min-height:110px;display:flex;flex-direction:column;justify-content:space-between`;
+        dayCard.innerHTML = `
+          <div>
+            <div style="font-size:0.8rem;margin-bottom:0.5rem;font-weight:600;opacity:${isHighlighted ? '1' : '0.9'};white-space:nowrap;color:${isHighlighted ? 'var(--secondary)' : 'var(--text-primary)'}">${dayName}</div>
+            <div style="font-size:1.2rem;margin-bottom:0.5rem">${weatherEmoji}</div>
+            <p style="margin:0;font-size:0.8rem;font-weight:600;white-space:nowrap;color:var(--text-primary)">${maxTemp}°F/${minTemp}°F</p>
+            <p style="margin:0.2rem 0 0;font-size:0.65rem;opacity:0.8;white-space:nowrap;color:var(--text-secondary)">${Math.round((maxTemp - 32) * 5/9)}°C/${Math.round((minTemp - 32) * 5/9)}°C</p>
+          </div>
+          <div>
+            <p style="margin:0.2rem 0 0;font-size:0.6rem;opacity:0.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text-secondary)">${description}</p>
+            ${precip > 0 ? `<p style="margin:0.2rem 0 0;font-size:0.6rem;color:#60a5fa;white-space:nowrap">💧 ${precip.toFixed(1)}mm</p>` : ''}
+          </div>
+        `;
+        smallCardsContainer.appendChild(dayCard);
+      });
+      
+      container.appendChild(smallCardsContainer);
+    }
+    
+    function getHourlyDataForDay(hourlyData, targetDate) {
+      const targetDateStr = targetDate.toISOString().split('T')[0];
+      const temps = [];
+      const times = [];
+      
+      for (let i = 0; i < hourlyData.time.length; i++) {
+        const hourDate = new Date(hourlyData.time[i]);
+        const hourDateStr = hourDate.toISOString().split('T')[0];
+        
+        if (hourDateStr === targetDateStr) {
+          temps.push(Math.round(hourlyData.temperature_2m[i] * 9/5 + 32));
+          times.push(hourDate.getHours());
+        }
+      }
+      
+      return { temps, times };
+    }
+    
+    function getHourlyPrecipitationForDay(hourlyData, targetDate) {
+      const targetDateStr = targetDate.toISOString().split('T')[0];
+      const precip = [];
+      const times = [];
+      
+      for (let i = 0; i < hourlyData.time.length; i++) {
+        const hourDate = new Date(hourlyData.time[i]);
+        const hourDateStr = hourDate.toISOString().split('T')[0];
+        
+        if (hourDateStr === targetDateStr) {
+          precip.push(hourlyData.precipitation[i] || 0);
+          times.push(hourDate.getHours());
+        }
+      }
+      
+      return { precip, times };
+    }
+    
+    function createTemperatureGraph(hourlyData) {
+      if (!hourlyData.temps.length) return '<div style="text-align:center;padding:2rem;opacity:0.6">No hourly data available</div>';
+      
+      const maxTemp = Math.max(...hourlyData.temps);
+      const minTemp = Math.min(...hourlyData.temps);
+      const tempRange = maxTemp - minTemp || 1;
+      
+      let graphHTML = '<svg width="100%" height="100%" viewBox="0 0 300 80" style="position:absolute;top:0;left:0">';
+      
+      // Create curved temperature line using cubic bezier curves
+      if (hourlyData.temps.length > 1) {
+        const points = hourlyData.temps.map((temp, index) => {
+          const x = (index / (hourlyData.temps.length - 1)) * 280 + 10;
+          const y = 70 - ((temp - minTemp) / tempRange) * 60;
+          return { x, y };
+        });
+        
+        // Create smooth curve using cubic bezier with better control points
+        let pathData = `M ${points[0].x} ${points[0].y}`;
+        
+        for (let i = 1; i < points.length; i++) {
+          const prevPoint = points[i - 1];
+          const currentPoint = points[i];
+          const nextPoint = points[i + 1] || currentPoint;
+          
+          // Calculate smoother control points
+          const tension = 0.3; // Controls curve smoothness
+          const cp1x = prevPoint.x + (currentPoint.x - prevPoint.x) * tension;
+          const cp1y = prevPoint.y + (currentPoint.y - prevPoint.y) * tension;
+          const cp2x = currentPoint.x - (nextPoint.x - prevPoint.x) * tension;
+          const cp2y = currentPoint.y - (nextPoint.y - prevPoint.y) * tension;
+          
+          pathData += ` C ${cp1x} ${cp1y} ${cp2x} ${cp2y} ${currentPoint.x} ${currentPoint.y}`;
+        }
+        
+        graphHTML += `<path d="${pathData}" fill="none" stroke="#FD6800" stroke-width="2"/>`;
+      }
+      
+      // No dots - just the smooth line
+      
+      // Add time labels (every 4 hours, smaller)
+      hourlyData.times.forEach((time, index) => {
+        if (index % 4 === 0) {
+          const x = (index / (hourlyData.temps.length - 1)) * 280 + 10;
+          graphHTML += `<text x="${x}" y="78" text-anchor="middle" font-size="7" fill="rgba(255,255,255,0.7)">${time}:00</text>`;
+        }
+      });
+      
+      graphHTML += '</svg>';
+      
+      // Add temperature labels (smaller) with both F and C
+      const maxTempC = Math.round((maxTemp - 32) * 5/9);
+      const minTempC = Math.round((minTemp - 32) * 5/9);
+      graphHTML += `<div style="position:absolute;top:3px;left:3px;font-size:8px;color:var(--secondary)">${maxTemp}°F / ${maxTempC}°C</div>`;
+      graphHTML += `<div style="position:absolute;bottom:3px;left:3px;font-size:8px;color:var(--secondary)">${minTemp}°F / ${minTempC}°C</div>`;
+      
+      return graphHTML;
+    }
+    
+    function createPrecipitationGraph(hourlyData) {
+      if (!hourlyData.precip.length) return '<div style="text-align:center;padding:2rem;opacity:0.6">No precipitation data available</div>';
+      
+      const maxPrecip = Math.max(...hourlyData.precip);
+      const maxHeight = maxPrecip > 0 ? maxPrecip : 1;
+      
+      let graphHTML = '<svg width="100%" height="100%" viewBox="0 0 300 100" style="position:absolute;top:0;left:0">';
+      
+      // Create precipitation bars
+      hourlyData.precip.forEach((precip, index) => {
+        if (precip > 0) {
+          const x = (index / (hourlyData.precip.length - 1)) * 280 + 10;
+          const width = 280 / hourlyData.precip.length * 0.8;
+          const height = (precip / maxHeight) * 80;
+          const y = 90 - height;
+          
+          graphHTML += `<rect x="${x - width/2}" y="${y}" width="${width}" height="${height}" fill="#60a5fa" opacity="0.7"/>`;
+        }
+      });
+      
+      // Add time labels (every 4 hours)
+      hourlyData.times.forEach((time, index) => {
+        if (index % 4 === 0) {
+          const x = (index / (hourlyData.times.length - 1)) * 280 + 10;
+          graphHTML += `<text x="${x}" y="95" text-anchor="middle" font-size="8" fill="rgba(255,255,255,0.7)">${time}:00</text>`;
+        }
+      });
+      
+      graphHTML += '</svg>';
+      
+      // Add precipitation labels
+      if (maxPrecip > 0) {
+        graphHTML += `<div style="position:absolute;top:5px;left:5px;font-size:10px;color:#60a5fa">${maxPrecip.toFixed(1)}mm</div>`;
+      } else {
+        graphHTML += `<div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:12px;opacity:0.6">No rain expected</div>`;
+      }
+      
+      return graphHTML;
+    }
+    
+    function getDetailedWeatherInfo(weatherCode, maxTemp, minTemp) {
+      const tempRange = maxTemp - minTemp;
+      let info = `Temperature range: ${tempRange}°F`;
+      
+      if (weatherCode === 0 || weatherCode === 1) {
+        info += ' • Perfect for hiking and outdoor activities';
+      } else if (weatherCode >= 2 && weatherCode <= 3) {
+        info += ' • Good conditions with some cloud cover';
+      } else if (weatherCode >= 45 && weatherCode <= 48) {
+        info += ' • Foggy conditions, drive carefully';
+      } else if (weatherCode >= 51 && weatherCode <= 82) {
+        info += ' • Rain expected, bring waterproof gear';
+      } else if (weatherCode >= 95 && weatherCode <= 99) {
+        info += ' • Thunderstorms possible, avoid exposed areas';
+      }
+      
+      return info;
+    }
+    
+    function getWeatherEmoji(code) {
+      const weatherEmojis = {
+        0: '☀️', 1: '☀️', 2: '⛅', 3: '☁️',
+        45: '🌫️', 48: '🌫️',
+        51: '🌦️', 53: '🌦️', 55: '🌦️',
+        61: '🌧️', 63: '🌧️', 65: '🌧️',
+        71: '❄️', 73: '❄️', 75: '❄️',
+        77: '❄️', 80: '🌦️', 81: '🌧️', 82: '🌧️',
+        85: '❄️', 86: '❄️', 95: '⛈️', 96: '⛈️', 99: '⛈️'
+      };
+      return weatherEmojis[code] || '☀️';
+    }
+    
+    function getWeatherDescription(code) {
+      const descriptions = {
+        0: 'Clear sky', 1: 'Mainly clear', 2: 'Partly cloudy', 3: 'Overcast',
+        45: 'Fog', 48: 'Fog',
+        51: 'Light drizzle', 53: 'Moderate drizzle', 55: 'Dense drizzle',
+        61: 'Light rain', 63: 'Moderate rain', 65: 'Heavy rain',
+        71: 'Light snow', 73: 'Moderate snow', 75: 'Heavy snow',
+        77: 'Snow grains', 80: 'Light showers', 81: 'Moderate showers', 82: 'Heavy showers',
+        85: 'Light snow showers', 86: 'Heavy snow showers', 95: 'Thunderstorm', 96: 'Thunderstorm', 99: 'Heavy thunderstorm'
+      };
+      return descriptions[code] || 'Clear';
+    }
+    
+    function showWeatherError() {
+      const container = document.getElementById('weather-container');
+      container.innerHTML = `
+        <div style="text-align:center;padding:2rem;background:rgba(255,255,255,.05);border-radius:12px;border:1px solid rgba(255,255,255,.1);grid-column:1/-1">
+          <div style="font-size:1.5rem;margin-bottom:1rem">⚠️</div>
+          <p style="margin:0;font-size:0.9rem;opacity:0.8">Unable to load weather data. Please check back later.</p>
+        </div>
+      `;
+    }
+    
+    // Load weather when page loads
+    fetchWeather();
+  </script>
+  
+</body>
+</html>
