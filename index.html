@@ -388,6 +388,21 @@
         justify-items: center !important;
       }
       
+      /* Mobile weather card text optimization */
+      .weather-daily-cards .day-card {
+        min-height: 100px !important;
+        padding: 0.8rem 0.4rem !important;
+      }
+      
+      .weather-daily-cards .day-card p {
+        font-size: 0.6rem !important;
+        line-height: 1.2 !important;
+      }
+      
+      .weather-daily-cards .day-card div {
+        font-size: 0.6rem !important;
+      }
+      
       /* Touch-friendly buttons */
       .cta {
         min-height: 44px;
@@ -958,17 +973,18 @@
         const isHighlighted = index === highlightIndex;
         
         const dayCard = document.createElement('div');
+        dayCard.className = 'day-card';
         dayCard.style.cssText = `text-align:center;padding:1rem 0.6rem;background:${isHighlighted ? 'rgba(253,104,0,.12)' : 'rgba(255,255,255,.08)'};border-radius:16px;border:1px solid ${isHighlighted ? 'rgba(253,104,0,.25)' : 'rgba(255,255,255,.15)'};min-width:100px;overflow:hidden;box-shadow:${isHighlighted ? '0 4px 12px rgba(253,104,0,.15)' : '0 2px 6px rgba(0,0,0,.1)'};transition:all 0.3s ease;height:fit-content;min-height:110px;display:flex;flex-direction:column;justify-content:space-between`;
         dayCard.innerHTML = `
           <div>
-            <div style="font-size:0.8rem;margin-bottom:0.5rem;font-weight:600;opacity:${isHighlighted ? '1' : '0.9'};white-space:nowrap;color:${isHighlighted ? 'var(--secondary)' : 'var(--text-primary)'}">${dayName}</div>
-            <div style="font-size:1.2rem;margin-bottom:0.5rem">${weatherEmoji}</div>
-            <p style="margin:0;font-size:0.8rem;font-weight:600;white-space:nowrap;color:var(--text-primary)">${maxTemp}°F/${minTemp}°F</p>
-            <p style="margin:0.2rem 0 0;font-size:0.65rem;opacity:0.8;white-space:nowrap;color:var(--text-secondary)">${Math.round((maxTemp - 32) * 5/9)}°C/${Math.round((minTemp - 32) * 5/9)}°C</p>
+            <div style="font-size:0.7rem;margin-bottom:0.4rem;font-weight:600;opacity:${isHighlighted ? '1' : '0.9'};white-space:nowrap;color:${isHighlighted ? 'var(--secondary)' : 'var(--text-primary)'}">${dayName}</div>
+            <div style="font-size:1rem;margin-bottom:0.4rem">${weatherEmoji}</div>
+            <p style="margin:0;font-size:0.7rem;font-weight:600;white-space:nowrap;color:var(--text-primary)">${maxTemp}°F/${minTemp}°F</p>
+            <p style="margin:0.1rem 0 0;font-size:0.6rem;opacity:0.8;white-space:nowrap;color:var(--text-secondary)">${Math.round((maxTemp - 32) * 5/9)}°C/${Math.round((minTemp - 32) * 5/9)}°C</p>
           </div>
           <div>
-            <p style="margin:0.2rem 0 0;font-size:0.6rem;opacity:0.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text-secondary)">${description}</p>
-            ${precip > 0 ? `<p style="margin:0.2rem 0 0;font-size:0.6rem;color:#60a5fa;white-space:nowrap">💧 ${precip.toFixed(1)}mm</p>` : ''}
+            <p style="margin:0.1rem 0 0;font-size:0.55rem;opacity:0.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text-secondary)">${description}</p>
+            ${precip > 0 ? `<p style="margin:0.1rem 0 0;font-size:0.55rem;color:#60a5fa;white-space:nowrap">💧 ${precip.toFixed(1)}mm</p>` : ''}
           </div>
         `;
         smallCardsContainer.appendChild(dayCard);
